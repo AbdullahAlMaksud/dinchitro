@@ -1,0 +1,55 @@
+[
+  {
+    "name": "যুগান্তর",
+    "host": "www.jugantor.com",
+    "map": "/news_sitemap.xml"
+  },
+  {
+    "name": "ইত্তেফাক",
+    "host": "www.ittefaq.com.bd",
+    "map": "/news-sitemap.xml"
+  },
+  {
+    "name": "আজকের পত্রিকা",
+    "host": "www.ajkerpatrika.com",
+    "map": "/news-sitemap.xml"
+  },
+  {
+    "name": "প্রথম আলো",
+    "host": "www.prothomalo.com",
+    "map": "/news_sitemap.xml",
+    "pageByteLimit": 6000000
+  },
+  {
+    "name": "দ্য ডেইলি স্টার",
+    "host": "www.thedailystar.net",
+    "map": "/googlenews.xml"
+  },
+  {
+    "name": "নয়া দিগন্ত",
+    "host": "dailynayadiganta.com",
+    "map": "/sitemap/news/{date}",
+    "format": "dated"
+  },
+  {
+    "name": "কালের কণ্ঠ",
+    "host": "www.kalerkantho.com",
+    "map": "/rss.xml",
+    "format": "rss"
+  },
+  {
+    "name": "দ্য বিজনেস স্ট্যান্ডার্ড",
+    "host": "www.tbsnews.net",
+    "map": "/bangla/googlenews.xml",
+    "home": "/bangla"
+  },
+  {
+    "name": "বিবিসি বাংলা",
+    "host": "www.bbc.com",
+    "map": "/bengali/rss.xml",
+    "home": "/bengali",
+    "articlePrefix": "/bengali/articles/",
+    "feedHost": "feeds.bbci.co.uk",
+    "format": "rss"
+  }
+]

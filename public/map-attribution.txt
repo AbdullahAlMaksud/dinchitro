@@ -1,0 +1,23 @@
+Bangladesh district boundaries
+Bangladesh Bureau of Statistics (BBS) and OCHA ROAP, via geoBoundaries gbOpen, Bangladesh ADM2.
+Boundary ID BGD-ADM2-16705992. Represents 2020 boundaries. geoBoundaries build date November 2, 2026.
+Geometry license: Creative Commons Attribution 3.0 IGO.
+https://creativecommons.org/licenses/by/3.0/igo/
+
+Upstream source:
+https://data.humdata.org/dataset/administrative-boundaries-of-bangladesh-as-of-2015
+
+geoBoundaries layer metadata:
+https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/
+
+Simplified source GeoJSON snapshot:
+https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/BGD/ADM2/geoBoundaries-BGD-ADM2_simplified.geojson
+
+geoBoundaries citation:
+Runfola et al. (2020), geoBoundaries: A global database of political administrative boundaries. PLOS ONE 15(4), e0231866.
+https://doi.org/10.1371/journal.pone.0231866
+
+This adaptation replaces feature metadata with ASCII district IDs, normalized English district names, Bengali names and division assignments. Coordinates are carried through from the simplified source GeoJSON.
+Bengali names and district-to-division assignments reference the Bangladesh National Portal district list:
+https://bangladesh.gov.bd/views/district-list
+The Dinchitra logo uses a simplified silhouette derived from these district boundaries.

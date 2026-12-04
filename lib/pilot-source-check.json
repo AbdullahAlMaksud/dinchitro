@@ -1,0 +1,69 @@
+{
+  "day": "2026-12-04",
+  "checkedAt": "2026-12-04T07:48:52.601Z",
+  "reports": [
+    {
+      "name": "যুগান্তর",
+      "host": "www.jugantor.com",
+      "status": "error",
+      "received": 0,
+      "issues": ["যুগান্তর: HTTP 403", "যুগান্তর: no usable original-page evidence"]
+    },
+    {
+      "name": "ইত্তেফাক",
+      "host": "www.ittefaq.com.bd",
+      "status": "ok",
+      "received": 12,
+      "issues": []
+    },
+    {
+      "name": "আজকের পত্রিকা",
+      "host": "www.ajkerpatrika.com",
+      "status": "ok",
+      "received": 12,
+      "issues": []
+    },
+    {
+      "name": "প্রথম আলো",
+      "host": "www.prothomalo.com",
+      "status": "ok",
+      "received": 11,
+      "issues": []
+    },
+    {
+      "name": "দ্য ডেইলি স্টার",
+      "host": "www.thedailystar.net",
+      "status": "ok",
+      "received": 12,
+      "issues": []
+    },
+    {
+      "name": "নয়া দিগন্ত",
+      "host": "dailynayadiganta.com",
+      "status": "ok",
+      "received": 12,
+      "issues": []
+    },
+    {
+      "name": "কালের কণ্ঠ",
+      "host": "www.kalerkantho.com",
+      "status": "error",
+      "received": 0,
+      "issues": ["কালের কণ্ঠ: HTTP 403"]
+    },
+    {
+      "name": "দ্য বিজনেস স্ট্যান্ডার্ড",
+      "host": "www.tbsnews.net",
+      "status": "ok",
+      "received": 12,
+      "issues": []
+    },
+    {
+      "name": "বিবিসি বাংলা",
+      "host": "www.bbc.com",
+      "status": "ok",
+      "received": 5,
+      "issues": []
+    }
+  ]
+}

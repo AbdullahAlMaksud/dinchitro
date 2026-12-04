@@ -1,0 +1,163 @@
+[
+  {
+    "id": "sangsad-bhaban",
+    "district": "dhaka",
+    "name": "জাতীয় সংসদ ভবন",
+    "aliases": ["জাতীয় সংসদ ভবন", "Jatiya Sangsad Bhaban"],
+    "lat": 23.762222,
+    "lon": 90.378611,
+    "source": "https://www.wikidata.org/wiki/Q497536"
+  },
+  {
+    "id": "ahsan-manzil",
+    "district": "dhaka",
+    "name": "আহসান মঞ্জিল",
+    "aliases": ["আহসান মঞ্জিল", "Ahsan Manzil"],
+    "lat": 23.708611,
+    "lon": 90.406111,
+    "source": "https://www.wikidata.org/wiki/Q402937"
+  },
+  {
+    "id": "national-memorial",
+    "district": "dhaka",
+    "name": "জাতীয় স্মৃতিসৌধ",
+    "aliases": [
+      "জাতীয় স্মৃতিসৌধ",
+      "National Martyrs' Memorial",
+      "National Martyrs’ Memorial"
+    ],
+    "lat": 23.9113,
+    "lon": 90.2547,
+    "source": "https://www.wikidata.org/wiki/Q3351595"
+  },
+  {
+    "id": "rajshahi-university",
+    "district": "rajshahi",
+    "name": "রাজশাহী বিশ্ববিদ্যালয়",
+    "aliases": [
+      "রাজশাহী বিশ্ববিদ্যালয়",
+      "University of Rajshahi",
+      "Rajshahi University"
+    ],
+    "lat": 24.3667,
+    "lon": 88.6333,
+    "source": "https://www.wikidata.org/wiki/Q3350920"
+  },
+  {
+    "id": "kantajew-temple",
+    "district": "dinajpur",
+    "name": "কান্তনগর মন্দির",
+    "aliases": ["কান্তনগর মন্দির", "কান্তজিউ মন্দির", "Kantajew Temple"],
+    "lat": 25.790531,
+    "lon": 88.666738,
+    "source": "https://www.wikidata.org/wiki/Q3347158"
+  },
+  {
+    "id": "mahasthangarh",
+    "district": "bogura",
+    "name": "মহাস্থানগড়",
+    "aliases": ["মহাস্থানগড়", "Mahasthangarh"],
+    "lat": 24.961111,
+    "lon": 89.342778,
+    "source": "https://www.wikidata.org/wiki/Q3085127"
+  },
+  {
+    "id": "khulna-university",
+    "district": "khulna",
+    "name": "খুলনা বিশ্ববিদ্যালয়",
+    "aliases": ["খুলনা বিশ্ববিদ্যালয়", "Khulna University"],
+    "lat": 22.802,
+    "lon": 89.533,
+    "source": "https://www.wikidata.org/wiki/Q13057681"
+  },
+  {
+    "id": "sixty-dome-mosque",
+    "district": "bagerhat",
+    "name": "ষাট গম্বুজ মসজিদ",
+    "aliases": ["ষাট গম্বুজ মসজিদ", "ষাটগম্বুজ মসজিদ", "Sixty Dome Mosque"],
+    "lat": 22.6745,
+    "lon": 89.74182,
+    "source": "https://www.wikidata.org/wiki/Q2834259"
+  },
+  {
+    "id": "somapura-mahavihara",
+    "district": "naogaon",
+    "name": "পাহাড়পুর বৌদ্ধ বিহার",
+    "aliases": [
+      "পাহাড়পুর বৌদ্ধ বিহার",
+      "পাহাড়পুর বৌদ্ধবিহার",
+      "Somapura Mahavihara"
+    ],
+    "lat": 25.031111,
+    "lon": 88.976944,
+    "source": "https://www.wikidata.org/wiki/Q305044"
+  },
+  {
+    "id": "bangladesh-agricultural-university",
+    "district": "mymensingh",
+    "name": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয়",
+    "aliases": [
+      "বাংলাদেশ কৃষি বিশ্ববিদ্যালয়",
+      "Bangladesh Agricultural University"
+    ],
+    "lat": 24.722,
+    "lon": 90.4267,
+    "source": "https://www.wikidata.org/wiki/Q4855264"
+  },
+  {
+    "id": "chittagong-university",
+    "district": "chattogram",
+    "name": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+    "aliases": ["চট্টগ্রাম বিশ্ববিদ্যালয়", "University of Chittagong"],
+    "lat": 22.471002,
+    "lon": 91.788469,
+    "source": "https://www.wikidata.org/wiki/Q7895267"
+  },
+  {
+    "id": "shahjalal-university",
+    "district": "sylhet",
+    "name": "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
+    "aliases": [
+      "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
+      "Shahjalal University of Science and Technology"
+    ],
+    "lat": 24.91205,
+    "lon": 91.832228,
+    "source": "https://www.wikidata.org/wiki/Q5233952"
+  },
+  {
+    "id": "sher-e-bangla-medical-college",
+    "district": "barishal",
+    "name": "শের-ই-বাংলা মেডিকেল কলেজ",
+    "aliases": ["শের-ই-বাংলা মেডিকেল কলেজ", "Sher-e-Bangla Medical College"],
+    "lat": 22.688,
+    "lon": 90.3613,
+    "source": "https://www.wikidata.org/wiki/Q7494644"
+  },
+  {
+    "id": "barishal-university",
+    "district": "barishal",
+    "name": "বরিশাল বিশ্ববিদ্যালয়",
+    "aliases": [
+      "বরিশাল বিশ্ববিদ্যালয়",
+      "University of Barishal",
+      "University of Barisal"
+    ],
+    "lat": 22.659722,
+    "lon": 90.3625,
+    "source": "https://www.wikidata.org/wiki/Q7895110"
+  },
+  {
+    "id": "shahjalal-dargah",
+    "district": "sylhet",
+    "name": "শাহ জালালের দরগাহ",
+    "aliases": [
+      "শাহ জালালের দরগাহ",
+      "হযরত শাহজালালের মাজার",
+      "Shah Jalal Dargah"
+    ],
+    "lat": 24.902592,
+    "lon": 91.866589,
+    "source": "https://www.wikidata.org/wiki/Q13060193"
+  }
+]

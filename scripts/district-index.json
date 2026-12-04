@@ -1,0 +1,386 @@
+[
+  {
+    "id": "bagerhat",
+    "name": "Bagerhat",
+    "bn": "বাগেরহাট",
+    "division": "Khulna"
+  },
+  {
+    "id": "bandarban",
+    "name": "Bandarban",
+    "bn": "বান্দরবান",
+    "division": "Chattogram"
+  },
+  {
+    "id": "barguna",
+    "name": "Barguna",
+    "bn": "বরগুনা",
+    "division": "Barishal"
+  },
+  {
+    "id": "barishal",
+    "name": "Barishal",
+    "bn": "বরিশাল",
+    "division": "Barishal"
+  },
+  {
+    "id": "bhola",
+    "name": "Bhola",
+    "bn": "ভোলা",
+    "division": "Barishal"
+  },
+  {
+    "id": "bogura",
+    "name": "Bogura",
+    "bn": "বগুড়া",
+    "division": "Rajshahi"
+  },
+  {
+    "id": "brahmanbaria",
+    "name": "Brahmanbaria",
+    "bn": "ব্রাহ্মণবাড়িয়া",
+    "division": "Chattogram"
+  },
+  {
+    "id": "chandpur",
+    "name": "Chandpur",
+    "bn": "চাঁদপুর",
+    "division": "Chattogram"
+  },
+  {
+    "id": "chapainawabganj",
+    "name": "Chapainawabganj",
+    "bn": "চাঁপাইনবাবগঞ্জ",
+    "division": "Rajshahi"
+  },
+  {
+    "id": "chattogram",
+    "name": "Chattogram",
+    "bn": "চট্টগ্রাম",
+    "division": "Chattogram"
+  },
+  {
+    "id": "chuadanga",
+    "name": "Chuadanga",
+    "bn": "চুয়াডাঙ্গা",
+    "division": "Khulna"
+  },
+  {
+    "id": "coxs-bazar",
+    "name": "Cox's Bazar",
+    "bn": "কক্সবাজার",
+    "division": "Chattogram"
+  },
+  {
+    "id": "cumilla",
+    "name": "Cumilla",
+    "bn": "কুমিল্লা",
+    "division": "Chattogram"
+  },
+  {
+    "id": "dhaka",
+    "name": "Dhaka",
+    "bn": "ঢাকা",
+    "division": "Dhaka"
+  },
+  {
+    "id": "dinajpur",
+    "name": "Dinajpur",
+    "bn": "দিনাজপুর",
+    "division": "Rangpur"
+  },
+  {
+    "id": "faridpur",
+    "name": "Faridpur",
+    "bn": "ফরিদপুর",
+    "division": "Dhaka"
+  },
+  {
+    "id": "feni",
+    "name": "Feni",
+    "bn": "ফেনী",
+    "division": "Chattogram"
+  },
+  {
+    "id": "gaibandha",
+    "name": "Gaibandha",
+    "bn": "গাইবান্ধা",
+    "division": "Rangpur"
+  },
+  {
+    "id": "gazipur",
+    "name": "Gazipur",
+    "bn": "গাজীপুর",
+    "division": "Dhaka"
+  },
+  {
+    "id": "gopalganj",
+    "name": "Gopalganj",
+    "bn": "গোপালগঞ্জ",
+    "division": "Dhaka"
+  },
+  {
+    "id": "habiganj",
+    "name": "Habiganj",
+    "bn": "হবিগঞ্জ",
+    "division": "Sylhet"
+  },
+  {
+    "id": "jamalpur",
+    "name": "Jamalpur",
+    "bn": "জামালপুর",
+    "division": "Mymensingh"
+  },
+  {
+    "id": "jashore",
+    "name": "Jashore",
+    "bn": "যশোর",
+    "division": "Khulna"
+  },
+  {
+    "id": "jhalokati",
+    "name": "Jhalokati",
+    "bn": "ঝালকাঠি",
+    "division": "Barishal"
+  },
+  {
+    "id": "jhenaidah",
+    "name": "Jhenaidah",
+    "bn": "ঝিনাইদহ",
+    "division": "Khulna"
+  },
+  {
+    "id": "joypurhat",
+    "name": "Joypurhat",
+    "bn": "জয়পুরহাট",
+    "division": "Rajshahi"
+  },
+  {
+    "id": "khagrachhari",
+    "name": "Khagrachhari",
+    "bn": "খাগড়াছড়ি",
+    "division": "Chattogram"
+  },
+  {
+    "id": "khulna",
+    "name": "Khulna",
+    "bn": "খুলনা",
+    "division": "Khulna"
+  },
+  {
+    "id": "kishoreganj",
+    "name": "Kishoreganj",
+    "bn": "কিশোরগঞ্জ",
+    "division": "Dhaka"
+  },
+  {
+    "id": "kurigram",
+    "name": "Kurigram",
+    "bn": "কুড়িগ্রাম",
+    "division": "Rangpur"
+  },
+  {
+    "id": "kushtia",
+    "name": "Kushtia",
+    "bn": "কুষ্টিয়া",
+    "division": "Khulna"
+  },
+  {
+    "id": "lakshmipur",
+    "name": "Lakshmipur",
+    "bn": "লক্ষ্মীপুর",
+    "division": "Chattogram"
+  },
+  {
+    "id": "lalmonirhat",
+    "name": "Lalmonirhat",
+    "bn": "লালমনিরহাট",
+    "division": "Rangpur"
+  },
+  {
+    "id": "madaripur",
+    "name": "Madaripur",
+    "bn": "মাদারীপুর",
+    "division": "Dhaka"
+  },
+  {
+    "id": "magura",
+    "name": "Magura",
+    "bn": "মাগুরা",
+    "division": "Khulna"
+  },
+  {
+    "id": "manikganj",
+    "name": "Manikganj",
+    "bn": "মানিকগঞ্জ",
+    "division": "Dhaka"
+  },
+  {
+    "id": "meherpur",
+    "name": "Meherpur",
+    "bn": "মেহেরপুর",
+    "division": "Khulna"
+  },
+  {
+    "id": "moulvibazar",
+    "name": "Moulvibazar",
+    "bn": "মৌলভীবাজার",
+    "division": "Sylhet"
+  },
+  {
+    "id": "munshiganj",
+    "name": "Munshiganj",
+    "bn": "মুন্সীগঞ্জ",
+    "division": "Dhaka"
+  },
+  {
+    "id": "mymensingh",
+    "name": "Mymensingh",
+    "bn": "ময়মনসিংহ",
+    "division": "Mymensingh"
+  },
+  {
+    "id": "naogaon",
+    "name": "Naogaon",
+    "bn": "নওগাঁ",
+    "division": "Rajshahi"
+  },
+  {
+    "id": "narail",
+    "name": "Narail",
+    "bn": "নড়াইল",
+    "division": "Khulna"
+  },
+  {
+    "id": "narayanganj",
+    "name": "Narayanganj",
+    "bn": "নারায়ণগঞ্জ",
+    "division": "Dhaka"
+  },
+  {
+    "id": "narsingdi",
+    "name": "Narsingdi",
+    "bn": "নরসিংদী",
+    "division": "Dhaka"
+  },
+  {
+    "id": "natore",
+    "name": "Natore",
+    "bn": "নাটোর",
+    "division": "Rajshahi"
+  },
+  {
+    "id": "netrokona",
+    "name": "Netrokona",
+    "bn": "নেত্রকোণা",
+    "division": "Mymensingh"
+  },
+  {
+    "id": "nilphamari",
+    "name": "Nilphamari",
+    "bn": "নীলফামারী",
+    "division": "Rangpur"
+  },
+  {
+    "id": "noakhali",
+    "name": "Noakhali",
+    "bn": "নোয়াখালী",
+    "division": "Chattogram"
+  },
+  {
+    "id": "pabna",
+    "name": "Pabna",
+    "bn": "পাবনা",
+    "division": "Rajshahi"
+  },
+  {
+    "id": "panchagarh",
+    "name": "Panchagarh",
+    "bn": "পঞ্চগড়",
+    "division": "Rangpur"
+  },
+  {
+    "id": "patuakhali",
+    "name": "Patuakhali",
+    "bn": "পটুয়াখালী",
+    "division": "Barishal"
+  },
+  {
+    "id": "pirojpur",
+    "name": "Pirojpur",
+    "bn": "পিরোজপুর",
+    "division": "Barishal"
+  },
+  {
+    "id": "rajbari",
+    "name": "Rajbari",
+    "bn": "রাজবাড়ী",
+    "division": "Dhaka"
+  },
+  {
+    "id": "rajshahi",
+    "name": "Rajshahi",
+    "bn": "রাজশাহী",
+    "division": "Rajshahi"
+  },
+  {
+    "id": "rangamati",
+    "name": "Rangamati",
+    "bn": "রাঙ্গামাটি",
+    "division": "Chattogram"
+  },
+  {
+    "id": "rangpur",
+    "name": "Rangpur",
+    "bn": "রংপুর",
+    "division": "Rangpur"
+  },
+  {
+    "id": "satkhira",
+    "name": "Satkhira",
+    "bn": "সাতক্ষীরা",
+    "division": "Khulna"
+  },
+  {
+    "id": "shariatpur",
+    "name": "Shariatpur",
+    "bn": "শরীয়তপুর",
+    "division": "Dhaka"
+  },
+  {
+    "id": "sherpur",
+    "name": "Sherpur",
+    "bn": "শেরপুর",
+    "division": "Mymensingh"
+  },
+  {
+    "id": "sirajganj",
+    "name": "Sirajganj",
+    "bn": "সিরাজগঞ্জ",
+    "division": "Rajshahi"
+  },
+  {
+    "id": "sunamganj",
+    "name": "Sunamganj",
+    "bn": "সুনামগঞ্জ",
+    "division": "Sylhet"
+  },
+  {
+    "id": "sylhet",
+    "name": "Sylhet",
+    "bn": "সিলেট",
+    "division": "Sylhet"
+  },
+  {
+    "id": "tangail",
+    "name": "Tangail",
+    "bn": "টাঙ্গাইল",
+    "division": "Dhaka"
+  },
+  {
+    "id": "thakurgaon",
+    "name": "Thakurgaon",
+    "bn": "ঠাকুরগাঁও",
+    "division": "Rangpur"
+  }
+]

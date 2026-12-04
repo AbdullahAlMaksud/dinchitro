@@ -1,0 +1,20 @@
+{
+  "crons": [
+    {
+      "path": "/api/schedule/morning",
+      "schedule": "15 4 * * *"
+    },
+    {
+      "path": "/api/schedule/afternoon",
+      "schedule": "15 10 * * *"
+    },
+    {
+      "path": "/api/schedule/evening",
+      "schedule": "15 15 * * *"
+    },
+    {
+      "path": "/api/schedule/final",
+      "schedule": "15 1 * * *"
+    }
+  ]
+}
