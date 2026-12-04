@@ -45,6 +45,13 @@ test("local sample · district geometry, event, weather, calendar and share", as
   await expect(pin.locator(".headline-title")).toBeVisible();
   await expect(pin.locator(".headline-place")).toContainText("জেলা");
   await expect(page.locator(".map-wrap .map-drawer .event").first()).toBeVisible();
+  const chart = drawer.getByRole("region", { name: "সারা দিনের সংবাদচিত্র" });
+  await expect(chart.locator(".impact-pie")).toBeVisible();
+  await expect(chart).toContainText("৭টি যাচাইকৃত ঘটনা");
+  await chart.getByRole("button", { name: /লাইন চার্ট/ }).click();
+  await expect(chart.locator("polyline")).toBeVisible();
+  await chart.getByRole("button", { name: /পাই চার্ট/ }).click();
+  await expect(chart.locator(".impact-pie-view li")).toHaveCount(4);
   await expect(drawer.getByText(/স্কোরের ভিত্তি/).first()).toBeVisible();
   await expect(page.locator(".headline-title")).toHaveCSS("white-space", "nowrap");
   await page.keyboard.press("Escape");
@@ -79,9 +86,14 @@ test("local sample · district geometry, event, weather, calendar and share", as
   await expect(page.locator(".stage")).toHaveText("পূর্ণ দিনের সংস্করণ");
   await page.getByRole("button", { name: "আবহাওয়া", exact: true }).click();
   await page.getByRole("combobox").selectOption("max");
-  await expect(
-    page.getByText("মডেলভিত্তিক হিসাব", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".heat-caption")).toContainText("৮টি স্থানের");
+  await expect(page.locator(".weather-scale")).toContainText("°সে");
+  await expect(polygons.first()).toHaveAttribute("fill", /url\(#weather-field-/);
+  const field = page.locator("pattern image");
+  const maxField = await field.getAttribute("href");
+  await page.getByRole("combobox").selectOption("rain");
+  await expect(page.locator(".weather-scale")).toContainText("মিমি");
+  await expect(field).not.toHaveAttribute("href", maxField!);
   await page.getByRole("button", { name: "সব স্থান", exact: true }).click();
   await expect(drawer.locator(".event")).toHaveCount(8);
   await page.keyboard.press("Escape");

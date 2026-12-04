@@ -87,24 +87,6 @@ export function districtColor(events: Pick<NewsEvent, "impact">[]) {
   if (impacts.has("positive")) return colors.positive;
   return colors.unknown;
 }
-export function weatherColor(value: number | null, metric: Metric) {
-  if (value === null) return "#9aa2a5";
-  if (metric === "rain")
-    return value === 0
-      ? "#b6dce0"
-      : value < 5
-        ? "#72b6ca"
-        : value < 20
-          ? "#367ca7"
-          : "#284879";
-  return value < 18
-    ? "#668caa"
-    : value < 26
-      ? "#e6b364"
-      : value < 33
-        ? "#db8357"
-        : "#aa4441";
-}
 export function dhakaDay(d = new Date()) {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Dhaka",

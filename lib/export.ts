@@ -7,7 +7,6 @@ import {
   colors,
   districtColor,
   noNewsColor,
-  weatherColor,
   metricNames,
   unit,
   type Boundaries,
@@ -16,6 +15,7 @@ import {
   type Metric,
   type Impact,
 } from "./atlas";
+import { heatBounds, mercatorY, noWeatherColor, renderWeatherField, weatherColor, weatherStops } from "./weather-heat";
 export async function exportImage(
   geo: Boundaries,
   log: Log,
@@ -39,7 +39,7 @@ export async function exportImage(
     color = "#111111",
   ) => {
     ctx.fillStyle = color;
-    ctx.font = "600 " + size + 'px "Purno","Inter Atlas",sans-serif';
+    ctx.font = "600 " + size + 'px "Purno","Noto Serif Bengali","Inter Atlas",sans-serif';
     ctx.fillText(s, x, y);
   };
   const logo = new Image();
@@ -62,10 +62,30 @@ export async function exportImage(
     202,
     29,
   );
+  const { west, north, east, south } = heatBounds;
+  const ySpan = mercatorY(north) - mercatorY(south);
   const project = (x: number, y: number): [number, number] => [
     470 + (x - 88) * 137,
-    283 + (26.7 - y) * 147,
+    283 + (mode === "weather" ? (mercatorY(north) - mercatorY(y)) / ySpan * (north - south) : north - y) * 147,
   ];
+  let heatFill: CanvasPattern | null = null;
+  if (mode === "weather") {
+    const field = renderWeatherField(log.weather, metric);
+    if (field) {
+      heatFill = ctx.createPattern(field, "no-repeat");
+      const [x, y] = project(west, north), [right, bottom] = project(east, south);
+      heatFill?.setTransform(new DOMMatrix().translate(x, y).scale((right - x) / field.width, (bottom - y) / field.height));
+    }
+    const stops = weatherStops(metric), left = 515, width = 575;
+    const ramp = ctx.createLinearGradient(left, 0, left + width, 0);
+    stops.forEach(([, color], i) => ramp.addColorStop(i / (stops.length - 1), color));
+    txt(metricNames[metric] + " (" + unit(metric).trim() + ")", left, 232, 22);
+    ctx.fillStyle = ramp;
+    ctx.fillRect(left, 240, width, 12);
+    ctx.textAlign = "center";
+    stops.forEach(([v], i) => txt((!i && metric !== "rain" ? "≤" : "") + bn(v) + (i === stops.length - 1 ? "+" : ""), left + width * i / (stops.length - 1), 273, 18));
+    ctx.textAlign = "left";
+  }
   for (const feature of geo.features) {
     const polygons =
       feature.geometry.type === "MultiPolygon"
@@ -86,7 +106,7 @@ export async function exportImage(
         ? districtColor(
             log.events.filter((e) => e.district === feature.properties.id),
           )
-        : "#deded9";
+        : heatFill ?? noWeatherColor;
     ctx.fill("evenodd");
     ctx.strokeStyle = "#fff";
     ctx.lineWidth = 1.4;
@@ -177,7 +197,7 @@ export async function exportImage(
   txt(
     mode === "news"
       ? "এক জেলায় ইতিবাচক ও নেতিবাচক দুই ধরনের প্রভাব থাকলে বেগুনি দেখায়।"
-      : "আট নির্বাচিত স্থানের " + metricNames[metric] + "  ·  ধূসর: অপেক্ষমাণ",
+      : "নির্বাচিত স্থানের মডেলভিত্তিক মান থেকে মধ্যবর্তী এলাকার রং আনুমানিক।",
     58,
     1195,
     25,

@@ -7,13 +7,14 @@ import {
   Tooltip,
   useMap,
 } from "react-leaflet";
-import { useEffect } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef } from "react";
+import { heatBounds, noWeatherColor, renderWeatherField, weatherColor } from "../lib/weather-heat";
 import type { Path } from "leaflet";
 import MapHeadline, { type HeadlineProps } from "./map-headline";
 import {
   colors,
   districtColor,
-  weatherColor,
+  bn, unit,
   type Boundaries,
   type Log,
   type Metric,
@@ -36,8 +37,37 @@ function MapResize() {
   }, [map]);
   return null;
 }
+function WeatherPattern({ id, image }: { id: string; image: string }) {
+  const map = useMap();
+  const ref = useRef<SVGPatternElement>(null);
+  useLayoutEffect(() => {
+    const align = () => {
+      const pattern = ref.current;
+      if (!pattern) return;
+      const { west, north, east, south } = heatBounds;
+      const nw = map.latLngToLayerPoint([north, west]);
+      const se = map.latLngToLayerPoint([south, east]);
+      pattern.setAttribute("x", String(nw.x));
+      pattern.setAttribute("y", String(nw.y));
+      pattern.setAttribute("width", String(se.x - nw.x));
+      pattern.setAttribute("height", String(se.y - nw.y));
+    };
+    align();
+    map.on("zoom viewreset moveend resize", align);
+    return () => { map.off("zoom viewreset moveend resize", align); };
+  }, [map]);
+  return <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
+    <defs><pattern ref={ref} id={id} patternUnits="userSpaceOnUse" viewBox="0 0 1 1" preserveAspectRatio="none">
+      <image href={image} width="1" height="1" preserveAspectRatio="none" />
+    </pattern></defs>
+  </svg>;
+}
 export default function AtlasMap({ geo, log, mode, metric, choose, headlines }: Props) {
   const events = log?.events ?? [];
+  const heatId = "weather-field-" + useId().replace(/[^a-z0-9_-]/gi, "");
+  const readings = log?.weather;
+  const heatImage = useMemo(() => mode === "weather" && readings
+    ? renderWeatherField(readings, metric)?.toDataURL() : null, [mode, metric, readings]);
   return (
     <MapContainer
       bounds={[
@@ -54,6 +84,7 @@ export default function AtlasMap({ geo, log, mode, metric, choose, headlines }: 
       className="atlas-map"
     >
       <MapResize />
+      {heatImage && <WeatherPattern id={heatId} image={heatImage} />}
       {headlines && <MapHeadline key={headlines.selection} {...headlines} geo={geo} />}
       <Pane name="district-boundaries" style={{ zIndex: 390 }}>
         <GeoJSON
@@ -69,7 +100,7 @@ export default function AtlasMap({ geo, log, mode, metric, choose, headlines }: 
                 ? districtColor(
                     events.filter((e) => e.district === f?.properties.id),
                   )
-                : "#deded9",
+                : heatImage ? `url(#${heatId})` : noWeatherColor,
           })}
           onEachFeature={(feature, layer) => {
             const p = feature.properties;
@@ -133,7 +164,7 @@ export default function AtlasMap({ geo, log, mode, metric, choose, headlines }: 
             <CircleMarker
               key={w.id}
               center={[w.lat, w.lon]}
-              radius={14}
+              radius={5}
               pathOptions={{
                 color: "white",
                 weight: 2,
@@ -142,7 +173,7 @@ export default function AtlasMap({ geo, log, mode, metric, choose, headlines }: 
               }}
               eventHandlers={{ click: () => choose("weather", w.id) }}
             >
-              <Tooltip>{w.name}</Tooltip>
+              <Tooltip>{w.name} · {w[metric] === null ? "তথ্য নেই" : bn(w[metric]!) + unit(metric)}</Tooltip>
             </CircleMarker>
           ))}
     </MapContainer>

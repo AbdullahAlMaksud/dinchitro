@@ -4,6 +4,8 @@ import { Calendar } from "./ui/calendar";
 import RunPanel from "./run-panel";
 import { assessment, impactRubric } from "../lib/impact-score.js";
 import DayGraph from "./day-graph";
+import ImpactChart from "./impact-chart";
+import { weatherStops } from "../lib/weather-heat";
 import SourcePanel from "./source-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient, type Session } from "@supabase/supabase-js";
@@ -114,7 +116,7 @@ function EventItem({ item }: { item: NewsEvent }) {
 export default function Portal() {
   const [day, setDay] = useState(""),
     [mode, setMode] = useState<Mode>("news"),
-    [metric, setMetric] = useState<Metric>("rain"),
+    [metric, setMetric] = useState<Metric>("max"),
     [geo, setGeo] = useState<Boundaries | null>(null),
     [log, setLog] = useState<Log | null>(null),
     [session, setSession] = useState<Session | null>(null),
@@ -539,7 +541,16 @@ export default function Portal() {
                       ))}
                     </select>
                   </label>
-                  <small>মডেলভিত্তিক হিসাব</small>
+                  <div className="weather-scale" aria-label="রঙের পরিমাপ">
+                    <strong>{metricNames[metric]} ({unit(metric).trim()})</strong>
+                    <div className="weather-ramp" style={{ background: "linear-gradient(90deg," + weatherStops(metric).map(s => s[1]).join(",") + ")" }} />
+                    <div className="weather-ticks">{weatherStops(metric).map(([value], i, stops) => (
+                      <span key={value}>{i === 0 && metric !== "rain" ? "≤" : ""}{bn(value)}{i === stops.length - 1 ? "+" : ""}</span>
+                    ))}</div>
+                  </div>
+                  <small className="heat-caption">মডেলভিত্তিক হিসাব · {readings.length
+                    ? bn(readings.length) + "টি স্থানের মান থেকে মধ্যবর্তী এলাকার রং আনুমানিক"
+                    : "এই পরিমাপের তথ্য নেই"}</small>
                 </div>
               )}
               <div className={"map-wrap" + (choice ? " drawer-open" : "")}>
@@ -597,6 +608,7 @@ export default function Portal() {
                         ))
                       ) : (
                         <>
+                          {log && <ImpactChart key={log.day} events={events} />}
                           {selected.map((ev) => (
                             <EventItem item={ev} key={ev.id} />
                           ))}
@@ -638,9 +650,7 @@ export default function Portal() {
                   <p>{mapError || "মানচিত্র লোড হচ্ছে…"}</p>
                 )}
               </div>
-              <div className="legend">
-                {mode === "news" ? (
-                  <>
+              {mode === "news" && <div className="legend">
                     <strong>জেলায় খবরের প্রভাব</strong>
                     {impacts.map((impact) => (
                       <span className="legend-item" key={impact}>
@@ -648,15 +658,7 @@ export default function Portal() {
                       </span>
                     ))}
                     <span className="legend-item"><i style={{ background: noNewsColor }} />যাচাইকৃত খবর নেই</span>
-                  </>
-                ) : (
-                  <>
-                    <span>{metricNames[metric]}{unit(metric)}</span>
-                    <span className={"ramp " + (metric === "rain" ? "rain" : "heat")} />
-                    <span>{metric === "rain" ? "০ · ৫ · ২০+" : "১৮ · ২৬ · ৩৩+"}</span>
-                  </>
-                )}
-              </div>
+              </div>}
               <div className="credit">
                 সীমানা ·{" "}
                 <a href="/map-attribution.txt" target="_blank" rel="noreferrer">

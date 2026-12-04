@@ -1,5 +1,6 @@
 .env*
 .git
+public/font/Purno*.ttf
 .github
 .next
 node_modules
