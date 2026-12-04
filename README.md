@@ -1,42 +1,74 @@
-# Dinchitro · দিনচিত্র
+# Dinchitro — A Daily Map of Bangladesh
 
-Dinchitro is a Bengali-language archive of daily life in Bangladesh as reported by selected news outlets. Choose a date to explore verified events across 64 districts, follow the links to the original reporting, or view weather estimates from eight divisional locations. Today's and past published editions are public. An invitation and Google sign-in are required to start a manual AI run or check its status.
+Dinchitro (দিনচিত্র) is a public, Bengali-language archive of news and weather in Bangladesh. Pick a date to see where events happened, how they affected people, and what the weather was like across the country's eight divisions. Each news entry links to the original reporting.
 
-[Hosted portal](https://bangladesh-daily-atlas.vercel.app) · [MIT license](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-20232a?style=for-the-badge&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-186c50?style=for-the-badge&logo=supabase)](https://supabase.com/)
+[![Vercel](https://img.shields.io/badge/Vercel-Workflow-black?style=for-the-badge&logo=vercel)](https://vercel.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-## Explore an edition
+**[Open the live archive](https://bangladesh-daily-atlas.vercel.app)**
 
-- **News.** A pin marks a verified location. If only the district is known, its boundary carries the impact color. National stories have a separate view. Select an event to read its headline, assessment and source links in the map sidebar.
-- **Impact.** A pie chart shows each category’s share of the day’s verified events. Flip it to see how many events received each score. The mean includes only scored events. Multiple articles can support one event.
-- **Weather.** Choose maximum temperature, minimum temperature or rainfall. The continuous field estimates values between available model locations using inverse-distance weighting. The scale above the map gives the units. Equal readings produce a uniform field.
-- **Sharing.** Export the news or weather map as a PNG with the edition date, statistics and attribution. Preliminary editions show their information cutoff.
+---
 
-## Run the local demo
+## Table of Contents
 
-Use Node.js 24 and npm. A clean checkout serves seven days of synthetic data on the loopback address without service credentials.
+- [About](#about)
+- [Project Architecture](#project-architecture)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Project Scripts](#project-scripts)
+- [Testing](#testing)
+- [Environment Configuration](#environment-configuration)
+- [Contributing](#contributing)
+- [License](#license)
+- [Contact](#contact)
 
-```sh
-git clone https://github.com/AbdullahAlMaksud/dinchitro.git
-cd dinchitro
-npm ci
-npm run dev -- --hostname 127.0.0.1
+---
+
+## About
+
+Anyone can browse today's published edition or revisit an earlier day without signing in. Preliminary editions show the information cutoff so readers can tell how much of the day is covered. The next morning's workflow prepares the full edition. Invited operators can also sign in with Google and start a run for a selected date.
+
+Dinchitro collects links from nine outlets: Prothom Alo, The Daily Star, Naya Diganta, Kaler Kantho, The Business Standard, BBC Bangla, Jugantor, Ittefaq and Ajker Patrika. The portal shows what each source contributed and flags gaps in coverage. [Publisher registry](lib/publishers.json)
+
+---
+
+## Project Architecture
+
+```text
+dinchitro/
+├── app/            # Next.js portal, calendar, maps, charts and source panels
+│   └── api/        # Public editions, invite-only manual runs and cron endpoints
+├── lib/            # Impact rubric, weather interpolation and PNG export
+├── scripts/        # News collection, AI review, weather, probes and backups
+├── workflows/      # Durable edition workflow and publication steps
+├── supabase/       # PostgreSQL schema, access policies and signup hook
+├── public/         # District boundaries, fonts, logo and attribution
+├── tests/          # Scoring, archive access and map tests
+├── qa/             # Desktop and mobile browser tests
+└── vercel.json     # Production collection schedule
 ```
 
-Open [the local portal](http://127.0.0.1:3000). To work with real editions, configure the services below and restart the app.
+**How a day becomes an edition**
 
-## How an edition is produced
+1. A scheduled or operator-initiated workflow collects dated article links and requests weather data. The first snapshot makes those links, the weather and source status available while verification continues.
+2. Cloudflare Workers AI extracts candidate events in batches. A second AI pass reviews the reported outcomes against source evidence. The collector checks quotations, dates, source references and locations before it accepts an event.
+3. Supabase stores the edition with a revision number. Concurrent updates check that revision, and a late preliminary run cannot overwrite a full edition. Readers retrieve a published day through `GET /api/editions/YYYY-MM-DD`. [Edition workflow](workflows/edition.js)
 
-1. A scheduled or reader-initiated Vercel Workflow collects dated article links and requests weather from Open-Meteo. It publishes an initial snapshot with source status, links and weather.
-2. Cloudflare Workers AI extracts candidate events in batches. A second review checks the reported outcome against source evidence. The collector validates quoted evidence, the date, source references and locations before publishing. Optional Tavily searches look for gaps in geographic coverage.
-3. Supabase stores a versioned daily snapshot. Concurrent updates check the revision. A late preliminary run cannot replace a full edition. The portal shows source failures alongside the day's coverage.
+---
 
-The nine configured outlets are Prothom Alo, The Daily Star, Naya Diganta, Kaler Kantho, The Business Standard, BBC Bangla, Jugantor, Ittefaq and Ajker Patrika. See the [publisher registry](lib/publishers.json).
+## Features
 
-### Interpreting impact
+- **Daily news map.** Explore 64 districts. A pin identifies a verified location. When only the district is known, its boundary is highlighted. Stories with national scope appear in a separate view. The sidebar gives the impact assessment and original article links.
+- **Human-impact scoring.** The pie chart shows the share of positive, negative, mixed and undetermined events. Flip to the line chart to see how many events received each score. Several articles can support a single event.
+- **Weather heatmaps.** Switch between maximum temperature, minimum temperature and rainfall. Eight divisional reference points supply model values. Inverse-distance weighting estimates the field between available points, and the legend gives the units.
+- **Shareable editions.** Export the selected news or weather map as a PNG with the date, statistics and attribution.
 
-Higher scores indicate greater benefit to people. The daily mean describes scored events in the archive. Publisher coverage affects which events enter the sample.
-
-| Reported outcome | Score out of 100 |
+| Reported outcome for people | Score out of 100 |
 | --- | ---: |
 | Confirmed death or catastrophic loss | 5 |
 | Serious injury, livelihood loss or major disruption to essential services | 20 |
@@ -45,44 +77,121 @@ Higher scores indicate greater benefit to people. The daily mean describes score
 | Major improvement in essential services or livelihoods | 80 |
 | Confirmed lifesaving outcome or prevention of catastrophic harm | 95 |
 
-Mixed and undetermined events appear in counts and percentages and carry no numeric score. Colors and scores come from the same [impact rubric](lib/impact-score.js).
+Mixed and undetermined events count toward the day's totals and carry no numeric score. The displayed mean uses only scored events. Its scope is the reporting collected for that day. [Impact rubric](lib/impact-score.js)
 
-## Configure a hosted archive
+---
 
-The frontend uses Next.js, React, TypeScript and Leaflet. The collector runs on Node.js. Vercel hosts the web app, cron routes and durable workflow. Supabase provides PostgreSQL, row-level security and Google authentication.
+## Tech Stack
 
-1. Create a Supabase project and apply the [database schema](supabase/schema.sql). Enable Google in Supabase Auth. Configure a Google OAuth web client with the callback URL shown by Supabase, and set the portal origin as the Site URL and allowed redirect. Enable the Before User Created hook for `public.restrict_archive_signup`.
-2. For each person authorized to run the AI manually, add their Google sign-in address to `public.archive_readers`. For example, run `insert into public.archive_readers(email) values ('reader@example.org') on conflict do nothing;` in the SQL editor. Visitors read published editions through the read-only `GET /api/editions/YYYY-MM-DD` endpoint without an account. The membership table and raw database snapshots remain access-controlled.
-3. Use [.env.example](.env.example) as the template for a local `.env.local`. Set the corresponding production variables on Vercel before building.
-4. Deploy with the Next.js preset. The [cron configuration](vercel.json) requests preliminary editions at 10:15, 16:15 and 21:15 Asia/Dhaka and the previous day's full edition at 07:15. Actual start times depend on the hosting plan. An invited reader can also select a date and use the AI run button. The workflow continues after the tab closes.
+| Component | Technology |
+| --- | --- |
+| Public portal | Next.js App Router, React, TypeScript and CSS |
+| Maps, calendar and export | Leaflet, React Leaflet, GeoJSON, React DayPicker and the Canvas API |
+| Collection and verification | Node.js, Cloudflare Workers AI and optional Tavily searches for gaps in geographic coverage |
+| Weather | Open-Meteo, with eight reference locations and a shared color scale for web and PNG |
+| Database and operator access | Supabase PostgreSQL, row-level security and Google OAuth |
+| Hosting and automation | Vercel Functions, Cron and Workflow |
+| Development and tests | npm, Node.js test runner, PGlite and Playwright with Chrome |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Use Node.js 24 and npm for local development. The local demo includes seven days of synthetic editions and runs without service credentials.
+
+### Local setup
+
+```bash
+git clone https://github.com/AbdullahAlMaksud/dinchitro.git
+cd dinchitro
+npm ci
+npm run dev -- --hostname 127.0.0.1
+```
+
+[Open the local portal](http://127.0.0.1:3000). To publish real editions, complete the hosted setup under [Environment Configuration](#environment-configuration).
+
+---
+
+## Project Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server. |
+| `npm run build` | Build the application and edition workflow for production. |
+| `npm start` | Serve a completed production build locally. |
+| `npm test` | Run collection, scoring, weather and database access tests. |
+| `npm run test:ui` | Run desktop and mobile Playwright checks. |
+| `node scripts/probe.mjs` | Check source and weather availability without publishing an edition. |
+| `npm run ingest` | Collect and publish an edition to the configured database. |
+| `npm run backup -- export PATH` | Export snapshots to a private file outside the repository. |
+| `npm run backup -- restore PATH` | Restore missing days while preserving existing editions. |
+
+Snapshot backups cover archive data. Manage OAuth settings and operator permissions separately.
+
+---
+
+## Testing
+
+Run `npm test` for collector, scoring and database checks. For the browser suite, use an installed copy of Google Chrome and start the local demo on the test port in one terminal:
+
+```bash
+npm run dev -- --hostname 127.0.0.1 --port 4187
+```
+
+In a second terminal, run `npm run test:ui`. Use a demo environment without Supabase credentials so the tests can exercise predictable sample editions. Set `PLAYWRIGHT_BASE_URL` to test another loopback address.
+
+---
+
+## Environment Configuration
+
+Use [.env.example](.env.example) as the template for a local `.env.local`. Configure the same variables in Vercel before building a hosted installation.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL for the portal and workflow |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser-safe publishable or anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-side archive publication and maintenance |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side access for reading and publishing editions and maintaining snapshots |
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Workers AI inference |
-| `CRON_SECRET` | Authentication for scheduled runs |
-| `TAVILY_API_KEY` | Optional targeted search when geographic coverage is sparse |
+| `CRON_SECRET` | Authentication for the scheduled endpoints |
+| `TAVILY_API_KEY` | Optional targeted web search |
 
-## Testing and operations
+### Hosted setup
 
-| Command | Purpose |
-| --- | --- |
-| `npm test` | Test collection, scoring, weather and database access |
-| `npm run build` | Build the production app and workflow |
-| `npm run test:ui` | Run desktop and mobile Playwright checks with installed Chrome |
-| `node scripts/probe.mjs` | Check source and weather availability without writing an edition |
-| `npm run ingest` | Run the collector and publish to the configured database |
-| `npm run backup -- export PATH` | Export archive snapshots to a private file outside the repository |
-| `npm run backup -- restore PATH` | Restore missing days, preserving existing editions |
+1. Apply the [Supabase schema](supabase/schema.sql). Enable Google in Supabase Auth, register the Supabase callback URL in your Google OAuth web client, and configure the portal origin as the Site URL and an allowed redirect.
+2. Enable the Before User Created hook for `public.restrict_archive_signup`. Add each operator's Google sign-in address to `public.archive_readers`. Public browsing requires no entry in this table.
 
-For browser tests, start a local demo without Supabase credentials using `npm run dev -- --hostname 127.0.0.1 --port 4187`, then run `npm run test:ui` in a second terminal. Set `PLAYWRIGHT_BASE_URL` to use another loopback address. Manage OAuth settings and reader permissions separately from snapshot backups.
+   ```sql
+   insert into public.archive_readers (email)
+   values ('operator@example.org')
+   on conflict do nothing;
+   ```
 
-## License and attribution
+3. Deploy using Vercel's Next.js preset. Preliminary runs are scheduled for 10:15, 16:15 and 21:15 Asia/Dhaka. The previous day's full edition is scheduled for 07:15. Actual start times depend on the hosting plan. [Cron configuration](vercel.json)
 
-Original application code and documentation are available under the [MIT License](LICENSE). Third-party assets and external content retain their own terms.
+---
 
-- District geometry and the boundary-derived logo use Bangladesh Bureau of Statistics and OCHA data via geoBoundaries under CC BY 3.0 IGO. Changes and upstream sources are recorded in the [map attribution](public/map-attribution.txt).
-- The bundled Bengali and Latin fonts use the SIL Open Font License. See the notices for [Noto Serif Bengali](public/font/NotoSerifBengali-OFL.txt) and [Inter](public/font/Inter-OFL.txt).
-- News reports belong to their respective publishers. Editions link to the originals. Weather values come from [Open-Meteo](https://open-meteo.com/en/terms). Check its usage terms when operating your own instance.
+## Contributing
+
+1. Fork the repository and create a branch for your change.
+2. Run the checks relevant to your change. Use the browser suite for map, calendar or sidebar changes.
+3. Open a pull request describing the change and how you verified it. For a visual change, include a screenshot that shows the affected view.
+
+---
+
+## License
+
+Original application code and documentation are distributed under the [MIT License](LICENSE). Third-party materials retain their own terms.
+
+- **Map data and logo.** District geometry and the boundary-derived logo use Bangladesh Bureau of Statistics and OCHA data via geoBoundaries under CC BY 3.0 IGO. [Sources, adaptations and attribution](public/map-attribution.txt)
+- **Fonts.** Noto Serif Bengali and Inter are distributed under the SIL Open Font License. [Noto Serif Bengali notice](public/font/NotoSerifBengali-OFL.txt) · [Inter notice](public/font/Inter-OFL.txt)
+- **Reporting and weather.** Original reporting belongs to the respective publishers. Weather data is supplied by Open-Meteo. [Open-Meteo terms](https://open-meteo.com/en/terms)
+
+---
+
+## Contact
+
+**Abdullah Al Maksud**
+
+[Email](mailto:maksud.workspace@gmail.com) · [Website](https://abdullahalmaksud.com) · [LinkedIn](https://linkedin.com/in/AbdullahAlMaksud) · [GitHub](https://github.com/AbdullahAlMaksud)
