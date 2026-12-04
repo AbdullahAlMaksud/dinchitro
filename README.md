@@ -1,6 +1,6 @@
 # Dinchitro · দিনচিত্র
 
-Dinchitro is a Bengali-language archive of daily life in Bangladesh as reported by selected news outlets. Choose a date to explore verified events across 64 districts, follow the links to the original reporting, or view weather estimates from eight divisional locations. The application is open source. Each installation controls who can read its archive.
+Dinchitro is a Bengali-language archive of daily life in Bangladesh as reported by selected news outlets. Choose a date to explore verified events across 64 districts, follow the links to the original reporting, or view weather estimates from eight divisional locations. Today's and past published editions are public. An invitation and Google sign-in are required to start a manual AI run or check its status.
 
 [Hosted portal](https://bangladesh-daily-atlas.vercel.app) · [MIT license](LICENSE)
 
@@ -52,7 +52,7 @@ Mixed and undetermined events appear in counts and percentages and carry no nume
 The frontend uses Next.js, React, TypeScript and Leaflet. The collector runs on Node.js. Vercel hosts the web app, cron routes and durable workflow. Supabase provides PostgreSQL, row-level security and Google authentication.
 
 1. Create a Supabase project and apply the [database schema](supabase/schema.sql). Enable Google in Supabase Auth. Configure a Google OAuth web client with the callback URL shown by Supabase, and set the portal origin as the Site URL and allowed redirect. Enable the Before User Created hook for `public.restrict_archive_signup`.
-2. Add each reader's Google sign-in address to `public.archive_readers`. For example, run `insert into public.archive_readers(email) values ('reader@example.org') on conflict do nothing;` in the SQL editor.
+2. For each person authorized to run the AI manually, add their Google sign-in address to `public.archive_readers`. For example, run `insert into public.archive_readers(email) values ('reader@example.org') on conflict do nothing;` in the SQL editor. Visitors read published editions through the read-only `GET /api/editions/YYYY-MM-DD` endpoint without an account. The membership table and raw database snapshots remain access-controlled.
 3. Use [.env.example](.env.example) as the template for a local `.env.local`. Set the corresponding production variables on Vercel before building.
 4. Deploy with the Next.js preset. The [cron configuration](vercel.json) requests preliminary editions at 10:15, 16:15 and 21:15 Asia/Dhaka and the previous day's full edition at 07:15. Actual start times depend on the hosting plan. An invited reader can also select a date and use the AI run button. The workflow continues after the tab closes.
 

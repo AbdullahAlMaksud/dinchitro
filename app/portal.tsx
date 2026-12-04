@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { Calendar } from "./ui/calendar";
 import RunPanel from "./run-panel";
-import { assessment, impactRubric } from "../lib/impact-score.js";
+import { impactRubric } from "../lib/impact-score.js";
 import DayGraph from "./day-graph";
 import ImpactChart from "./impact-chart";
 import { weatherStops } from "../lib/weather-heat";
@@ -126,6 +126,7 @@ export default function Portal() {
       status: "allowed" | "denied" | "error";
     } | null>(null),
     [ready, setReady] = useState(false),
+    [loginError, setLoginError] = useState(""),
     [status, setStatus] = useState(""),
     [mapError, setMapError] = useState(""),
     [choice, setChoice] = useState<Selection>(null),
@@ -203,7 +204,6 @@ export default function Portal() {
     return () => window.removeEventListener("focus", focus);
   }, []);
   useEffect(() => {
-    let active = true;
     setLog(null);
     setChoice(null);
     setStatus("");
@@ -212,26 +212,23 @@ export default function Portal() {
       setLog(sampleLog(day));
       return;
     }
-    if (client && session && permitted) {
-      setStatus("লোড হচ্ছে…");
-      client
-        .from("daily_logs")
-        .select("snapshot")
-        .eq("day", day)
-        .maybeSingle()
-        .then(({ data, error }) => {
-          if (!active) return;
-          setStatus(error ? "আর্কাইভ পড়া যায়নি। অনুমতি ও সংযোগ পরীক্ষা করুন।" : "");
-          const snapshot: Log | undefined = data?.snapshot;
-          setLog(snapshot ? { ...snapshot, events: snapshot.events.map((e) => ({
-            ...e, ...assessment(e.tier),
-          })) } : null);
-        });
+    const controller = new AbortController();
+    setStatus("লোড হচ্ছে…");
+    async function loadEdition() {
+      try {
+        const response = await fetch("/api/editions/" + day, { signal: controller.signal, credentials: "omit" });
+        if (!response.ok && response.status !== 404) throw Error();
+        const edition: Log | null = response.ok ? await response.json() : null;
+        if (controller.signal.aborted) return;
+        setLog(edition);
+        setStatus("");
+      } catch {
+        if (!controller.signal.aborted) setStatus("আর্কাইভ পড়া যায়নি। আবার চেষ্টা করুন।");
+      }
     }
-    return () => {
-      active = false;
-    };
-  }, [day, demo, session, permitted, refresh]);
+    void loadEdition();
+    return () => controller.abort();
+  }, [day, demo, refresh]);
   useEffect(() => {
     setPrepared(null);
     setShareMsg("");
@@ -266,7 +263,7 @@ export default function Portal() {
       provider: "google",
       options: { redirectTo: window.location.origin },
     });
-    if (result?.error) setStatus(result.error.message);
+    if (result?.error) setLoginError("Google সাইন-ইন শুরু করা যায়নি। আবার চেষ্টা করুন।");
   };
   async function share() {
     if (!log || !geo) return;
@@ -314,7 +311,6 @@ export default function Portal() {
       )}
     </div>
   );
-  const gate = !ready || (!demo && !permitted);
   const events = log?.events ?? [],
     stats = counts(events);
   const district =
@@ -402,54 +398,21 @@ export default function Portal() {
           <span className="demo">স্থানীয় ডেমো · কাল্পনিক তথ্য</span>
         ) : session ? (
           <button onClick={() => client?.auth.signOut()}>সাইন আউট</button>
+        ) : client && ready ? (
+          <button onClick={login}>আমন্ত্রিতদের Google সাইন-ইন</button>
         ) : null}
       </header>
-      {gate ? (
-        <main className="entry-home">
-          <div className="entry-pane">
-            <div className="date-title">ব্যক্তিগত সংবাদ আর্কাইভ</div>
-            <h1>বাংলাদেশের দিনচিত্র</h1>
-            {calendar}
-            <p>
-              {!ready
-                ? "লোড হচ্ছে…"
-                : session
-                  ? access?.status === "denied"
-                    ? "এই Google অ্যাকাউন্টটি পাঠক তালিকায় নেই। অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।"
-                    : access?.status === "error"
-                      ? "আর্কাইভের অনুমতি পরীক্ষা করা যায়নি। পৃষ্ঠা পুনরায় খুলুন।"
-                      : "পাঠকের অনুমতি যাচাই হচ্ছে…"
-                  : client
-                    ? "নির্বাচিত দিনের সংবাদ, প্রভাবের গ্রাফ ও আবহাওয়া দেখতে আমন্ত্রিত Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন।"
-                    : "Google সাইন-ইন সংযোগের অপেক্ষায়। সংযোগ চালু হলে আমন্ত্রিত পাঠকেরা দৈনিক লগ দেখতে পারবেন।"}
-            </p>
-            {client && ready && !session && (
-              <button className="entry-login" onClick={login}>
-                Google দিয়ে সাইন ইন <span aria-hidden="true">→</span>
-              </button>
-            )}
-            {status && <p role="status">{status}</p>}
-          </div>
-          <div className="entry-geography" aria-label="বাংলাদেশের জেলা মানচিত্র">
-            {geo && (
-              <MapView
-                geo={geo}
-                log={null}
-                mode="news"
-                metric="rain"
-                choose={() => {}}
-              />
-            )}
-          </div>
-        </main>
-      ) : (
         <main className="atlas-page">
           <section className="map-home" aria-label="দৈনিক মানচিত্র">
             <div className="map-sidebar">
               <div className="date-title">{day && dayTitle(day)}</div>
               <h1>বাংলাদেশের দিনচিত্র</h1>
               {calendar}
-              {session && (
+              {loginError && <p role="status">{loginError}</p>}
+              {session && access?.id === session.user.id && access.status === "denied" && (
+                <p role="status">এই অ্যাকাউন্টে ম্যানুয়াল AI রান চালানোর অনুমতি নেই।</p>
+              )}
+              {session && permitted && (
                 <RunPanel
                   key={day}
                   day={day}
@@ -825,7 +788,6 @@ export default function Portal() {
             />
           </section>
         </main>
-      )}
     </>
   );
 }

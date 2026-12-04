@@ -34,6 +34,10 @@ test("Google allowlist, live revocation, signup hook and private write policy", 
       ]);
       await db.exec("set role authenticated");
       assert.equal(
+        (await db.query("select email from public.archive_readers")).rows.length,
+        canRead ? 1 : 0,
+      );
+      assert.equal(
         (await db.query("select day from public.daily_logs")).rows.length,
         canRead ? 1 : 0,
       );
@@ -52,6 +56,7 @@ test("Google allowlist, live revocation, signup hook and private write policy", 
       0,
     );
     await db.exec("reset role;set role anon");
+    await assert.rejects(db.query("select email from public.archive_readers"));
     await assert.rejects(db.query("select day from public.daily_logs"));
   } finally {
     await db.close();

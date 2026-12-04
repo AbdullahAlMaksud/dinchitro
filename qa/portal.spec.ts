@@ -5,6 +5,7 @@ test("local sample · district geometry, event, weather, calendar and share", as
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
+  await expect(page.getByRole("button", { name: "AI দিয়ে দিনের লগ তৈরি করুন" })).toHaveCount(0);
   const sources = page.getByRole("region", { name: "খবরের উৎস" });
   for (const [name, host] of [
     ["যুগান্তর", "www.jugantor.com"],
