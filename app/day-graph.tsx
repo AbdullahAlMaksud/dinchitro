@@ -1,3 +1,4 @@
+import { impactRubric } from "../lib/impact-score.js";
 import {
   bn,
   colors,
@@ -69,6 +70,13 @@ export default function DayGraph({
               </>
             )}
           </p>
+          <details className="score-guide">
+            <summary>প্রভাবের স্কোর কীভাবে পড়বেন</summary>
+            <ul>{Object.values(impactRubric).map((row) => (
+              <li key={row.label}>{row.score === null ? "স্কোর নেই" : bn(row.score) + "/১০০"} · {row.label}</li>
+            ))}</ul>
+            <p>দিনের গড়ে সংখ্যাগত স্কোর পাওয়া প্রতিটি ঘটনা একবার করে ধরা হয়।</p>
+          </details>
           <figure>
             <figcaption>বিভাগ ও জাতীয় পর্যায়ে নথিভুক্ত ঘটনার সংখ্যা</figcaption>
             <ul className="graph-key">

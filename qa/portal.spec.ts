@@ -45,6 +45,7 @@ test("local sample · district geometry, event, weather, calendar and share", as
   await expect(pin.locator(".headline-title")).toBeVisible();
   await expect(pin.locator(".headline-place")).toContainText("জেলা");
   await expect(page.locator(".map-wrap .map-drawer .event").first()).toBeVisible();
+  await expect(drawer.getByText(/স্কোরের ভিত্তি/).first()).toBeVisible();
   await expect(page.locator(".headline-title")).toHaveCSS("white-space", "nowrap");
   await page.keyboard.press("Escape");
   await expect(drawer).toHaveCount(0);
@@ -73,6 +74,8 @@ test("local sample · district geometry, event, weather, calendar and share", as
     page.getByRole("heading", { name: "সংবাদে বাংলাদেশের পরিস্থিতি" }),
   ).toBeVisible();
   await expect(page.locator(".graph-bars > li")).toHaveCount(9);
+  await page.getByText("প্রভাবের স্কোর কীভাবে পড়বেন").click();
+  await expect(page.locator(".score-guide")).toContainText("৫/১০০ · নিশ্চিত মৃত্যু");
   await expect(page.locator(".stage")).toHaveText("পূর্ণ দিনের সংস্করণ");
   await page.getByRole("button", { name: "আবহাওয়া", exact: true }).click();
   await page.getByRole("combobox").selectOption("max");

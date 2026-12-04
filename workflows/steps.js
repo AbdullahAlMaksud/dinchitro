@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { verifiedScore } from "../lib/impact-score.js";
+import { assessment } from "../lib/impact-score.js";
 import { collectSources, gapSearch } from "../scripts/sources.mjs";
 import { loadWeather } from "../scripts/weather.mjs";
 import { processArticles, shouldReplace } from "../scripts/events.mjs";
@@ -127,7 +127,7 @@ export async function publish(
     stage,
     cutoff,
     updated: new Date().toISOString(),
-    events: events.map((e) => ({ ...e, score: verifiedScore(e.impact, e.score) })),
+    events: events.map((e) => ({ ...e, ...assessment(e.tier) })),
     weather,
     issues: [...new Set(issues)],
     sourceReports: reports.map((report) => {
@@ -148,7 +148,7 @@ export async function publish(
         [...(old?.articleLinks ?? []), ...articles].map((a) => [a.url, a]),
       ).values(),
     ],
-    scoreVersion: 2,
+    scoreVersion: 3,
   };
 
   const table = db.from("daily_logs");

@@ -3,6 +3,7 @@ export type NewsEvent = {
   id: string;
   title: string;
   reason: string;
+  tier?: string;
   impact: Impact;
   score: number | null;
   district: string | null;

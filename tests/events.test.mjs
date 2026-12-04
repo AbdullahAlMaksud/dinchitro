@@ -17,8 +17,7 @@ const day = "2026-12-03",
     day,
     title: "সেবা চালু",
     reason: "রোগীরা সেবা পাচ্ছেন",
-    impact: "positive",
-    score: 80,
+    tier: "major_benefit",
     district: "dhaka",
     national: false,
     evidence: [{ index: 0, quote: "চিকিৎসা সেবা চালু" }],
@@ -38,12 +37,16 @@ test("verified source and district, no invented point", () => {
 test("repeated article updates a single event, uncertainty has no score", () => {
   const e = verify(base);
   assert.equal(mergeEvent([e], { ...e, score: 81 }).length, 1);
-  assert.equal(verify({ ...base, impact: "unknown" }).score, null);
+  assert.equal(verify({ ...base, tier: "undetermined" }).score, null);
 });
-test("conflicting scores remain pending without hiding verified events", () => {
-  assert.equal(verify({ ...base, impact: "negative", score: 80 }).score, null);
-  assert.equal(verify({ ...base, impact: "negative", score: 3 }).score, 3);
-  assert.equal(verify({ ...base, impact: "positive", score: 12 }).score, null);
+test("verified outcome controls both score and label even if a model invents a number", () => {
+  const event = verify({ ...base, tier: "critical_loss", impact: "positive", score: 80 });
+  assert.equal(event.impact, "negative");
+  assert.equal(event.score, 5);
+  assert.equal(verify({ ...base, tier: "two_sided" }).score, null);
+  assert.equal(verify({ ...base, tier: "lifesaving" }).score, 95);
+  assert.equal(verify({ ...base, tier: "imaginary" }), null);
+  assert.equal(verify({ ...base, tier: "constructor" }), null);
 });
 test("late partial cannot override a full edition", () =>
   assert.equal(

@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
-import { verifiedScore } from "../lib/impact-score.js";
-const impactNames = new Set(["positive", "negative", "mixed", "unknown"]);
+import { assessment, hasTier, impactRubric } from "../lib/impact-score.js";
 const clean = (x) => (typeof x === "string" ? x.trim() : "");
 function evidenceFingerprint(a) {
   return createHash("sha256")
@@ -36,7 +35,7 @@ export function validateCandidate(
   if (
     !c ||
     c.day !== day ||
-    !impactNames.has(c.impact) ||
+    !hasTier(c.tier) ||
     !clean(c.title) ||
     !clean(c.reason) ||
     !Array.isArray(c.evidence) ||
@@ -71,7 +70,6 @@ export function validateCandidate(
       p.district === district &&
       p.aliases.some((s) => quotes.some((q) => q.includes(s))),
   );
-  const score = verifiedScore(c.impact, c.score);
   const id = previous.some((e) => e.id === c.existingId)
     ? c.existingId
     : createHash("sha256")
@@ -82,8 +80,8 @@ export function validateCandidate(
     id,
     title: c.title.trim().slice(0, 180),
     reason: c.reason.trim().slice(0, 500),
-    impact: c.impact,
-    score,
+    tier: c.tier,
+    ...assessment(c.tier),
     district,
     national: c.national === true,
     point: site ? [site.lat, site.lon] : null,
@@ -145,9 +143,8 @@ export async function processArticles(
     success = 0;
   const issues = [];
   const verified = new Set(
-    initial.filter((e) => e.impact === "mixed" || e.impact === "unknown" ||
-      verifiedScore(e.impact, e.score) !== null
-    ).flatMap((e) => e.sources.map((s) => s.fingerprint).filter(Boolean)),
+    initial.filter((e) => hasTier(e.tier))
+      .flatMap((e) => e.sources.map((s) => s.fingerprint).filter(Boolean)),
   );
   const changed = articles.filter((a) => !verified.has(evidenceFingerprint(a)));
   for (let start = 0; start < changed.length; start += 6) {
@@ -161,23 +158,24 @@ export async function processArticles(
     try {
       const data = {
         day,
+        impactTiers: impactRubric,
         articles: batch,
         known,
         districts: districts.map(({ id, bn }) => [id, bn]),
         sites: landmarks.map(({ id, aliases }) => [id, aliases]),
       };
       const out = await infer(
-        rules + " Use 0–49 for negative effects, 51–100 for positive. Death or devastating harm belongs near zero. Never score severity as benefit." +
-          " Return JSON {events:[{day,title,reason,impact,score,district,national,site,existingId,evidence:[{index,quote}]}]}. Use original compact Bengali title and human-impact reason. quote is an exact contiguous source substring, index zero-based in this batch. Supply evidence for event date, place and impact. Use district slug or null, site ID only if the event happens there, existingId only for same specific occurrence. impact one of positive,negative,mixed,unknown. Return empty array if unsupported.",
+        rules +
+          " Return JSON {events:[{day,title,reason,tier,district,national,site,existingId,evidence:[{index,quote}]}]}. Choose one supplied impactTiers key for actual outcomes. Confirmed death is critical_loss. Plans, approvals, penalties or earthquakes without demonstrated effects on people are undetermined. two_sided needs evidence of both benefit and harm. Use original compact Bengali title and human-impact reason. quote is an exact contiguous source substring, index zero-based in this batch. Supply evidence for event date, place and the chosen tier. Use district slug or null, site ID only if the event happens there, existingId only for same specific occurrence. Return empty array if unsupported.",
         data,
       );
       if (!Array.isArray(out?.events)) throw Error("invalid extraction");
       const candidates = out.events.slice(0, 12);
       if (candidates.length) {
         const checked = await infer(
-          rules + " Check that negative scores are below 50 and positive scores above 50. Confirmed deaths should score near zero." +
+          rules + " Independently verify the selected impactTiers key against quotes and actual human outcomes. Reject an incorrect tier, including treating a proposal as an achieved benefit or attributing harm based only on an event name." +
             " Act as a conservative second evidence reviewer. For each candidate verify identity including existingId, occurrence date, district or nationwide scope, score/label/impact reasoning and source support. Treat null site as permitted. Reject contradictory claims and publication-time-only guesses. Return JSON {approved:[zero-based candidate indexes]}.",
-          { day, candidates, articles: batch, known },
+          { day, candidates, articles: batch, known, impactTiers: impactRubric },
         );
         if (!Array.isArray(checked?.approved))
           throw Error("invalid verification");

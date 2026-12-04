@@ -2,9 +2,9 @@ import {
   dhakaDay,
   places,
   type Log,
-  type Impact,
   type NewsEvent,
 } from "./atlas";
+import { assessment, impactRubric } from "./impact-score.js";
 export function sampleLog(day: string): Log | null {
   const today = dhakaDay(),
     offset = Math.round((Date.parse(today) - Date.parse(day)) / 86400000);
@@ -13,75 +13,67 @@ export function sampleLog(day: string): Log | null {
     string | null,
     string,
     string,
-    Impact,
-    number | null,
+    keyof typeof impactRubric,
     [number, number] | null,
   ][] = [
     [
       "sylhet",
       "চিকিৎসাকেন্দ্রে সেবা চালু",
       "নমুনায় এলাকাবাসী কাছেই চিকিৎসাসেবা পাচ্ছেন।",
-      "positive",
-      84,
+      "major_benefit",
       [24.89, 91.87],
     ],
     [
       "khulna",
       "জলাবদ্ধতায় যাতায়াতে বাধা",
       "নমুনায় বাসিন্দাদের চলাচল ব্যাহত হয়েছে।",
-      "negative",
-      22,
+      "hardship",
       null,
     ],
     [
       "dhaka",
       "গণপরিবহনে অতিরিক্ত যাত্রা",
       "যাত্রীদের অপেক্ষার সময় কমেছে।",
-      "positive",
-      76,
+      "everyday_benefit",
       [23.81, 90.41],
     ],
     [
       "chattogram",
       "সড়ক মেরামতের কাজ",
       "কিছু পথে যাতায়াত সহজ হয়েছে, অন্য পথে সাময়িক ভোগান্তি আছে।",
-      "mixed",
-      48,
+      "two_sided",
       null,
     ],
     [
       "rajshahi",
       "পানির সরবরাহ ফিরেছে",
       "বাসিন্দারা আবার নিরাপদ পানি পাচ্ছেন।",
-      "positive",
-      86,
+      "major_benefit",
       null,
     ],
     [
       "rangpur",
       "ফসলের ক্ষতির খবর",
       "চাষিদের আয়ের ক্ষতির তথ্য পাওয়া গেছে।",
-      "negative",
-      15,
+      "serious_harm",
       null,
     ],
     [
       null,
       "সেবার নতুন সময়সূচি ঘোষণা",
       "মানুষের ওপর ফল এখনও জানা যায়নি।",
-      "unknown",
-      null,
+      "undetermined",
       null,
     ],
   ];
   const events: NewsEvent[] = rows
     .filter((_, i) => offset === 0 || i !== offset % 6)
-    .map(([district, title, reason, impact, score, point], i) => ({
+    .map(([district, title, reason, tier, point], i) => ({
       id: "demo-" + i,
       title,
       reason,
-      impact,
-      score,
+      tier,
+      ...assessment(tier),
       district,
       point,
       national: district === null,

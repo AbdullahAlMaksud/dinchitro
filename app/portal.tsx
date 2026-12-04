@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { Calendar } from "./ui/calendar";
 import RunPanel from "./run-panel";
-import { verifiedScore } from "../lib/impact-score.js";
+import { assessment, impactRubric } from "../lib/impact-score.js";
 import DayGraph from "./day-graph";
 import SourcePanel from "./source-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -89,11 +89,14 @@ function EventItem({ item }: { item: NewsEvent }) {
           ● {label[item.impact]}
         </span>
         <b>
-          {item.score === null ? "স্কোর অপেক্ষমাণ" : bn(item.score) + " / ১০০"}
+          {item.score === null ? "সংখ্যাগত স্কোর নেই" : bn(item.score) + " / ১০০"}
         </b>
       </div>
       <h3>{item.title}</h3>
       <p>{item.reason}</p>
+      {item.tier && item.tier in impactRubric && (
+        <small>স্কোরের ভিত্তি · {impactRubric[item.tier as keyof typeof impactRubric].label}</small>
+      )}
       {item.sources.length > 0 && (
         <ul className="event-source-links" aria-label="মূল প্রতিবেদনের লিংক">
           {item.sources.map((s) => (
@@ -219,7 +222,7 @@ export default function Portal() {
           setStatus(error ? "আর্কাইভ পড়া যায়নি। অনুমতি ও সংযোগ পরীক্ষা করুন।" : "");
           const snapshot: Log | undefined = data?.snapshot;
           setLog(snapshot ? { ...snapshot, events: snapshot.events.map((e) => ({
-            ...e, score: verifiedScore(e.impact, e.score),
+            ...e, ...assessment(e.tier),
           })) } : null);
         });
     }
